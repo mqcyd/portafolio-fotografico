@@ -1,0 +1,24 @@
+<section id="contacto" class="seccion contacto">
+  <div class="contacto-texto">
+    <h2>Reserva una sesión</h2>
+    <p>Elige qué te interesa y escríbeme por WhatsApp. El mensaje se abre ya escrito; solo tienes que enviarlo.</p>
+    <dl class="datos">
+      <div><dt>WhatsApp</dt><dd><a [href]="whatsapp()" target="_blank" rel="noopener">{{ perfil.whatsappVisible }}</a></dd></div>
+      <div><dt>Correo</dt><dd><a [href]="correo()">{{ perfil.correo }}</a></dd></div>
+      <div><dt>Ciudad</dt><dd>{{ perfil.ciudad }}</dd></div>
+    </dl>
+  </div>
+
+  <div class="contacto-accion">
+    <label>
+      ¿Qué te interesa?
+      <select [value]="tipo()" (change)="tipo.set($any($event.target).value)">
+        @for (opcion of tipos; track opcion) {
+          <option [value]="opcion">{{ opcion }}</option>
+        }
+      </select>
+    </label>
+    <a class="boton boton-whatsapp" [href]="whatsapp()" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+    <p class="contacto-alterna">¿Prefieres correo? <a [href]="correo()">Escríbeme a {{ perfil.correo }}</a></p>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+<app-encabezado />
+
+<main>
+  <section id="inicio" class="portada">
+    <img
+      class="portada-imagen"
+      src="fotos/portada-mar-1920.jpg"
+      srcset="fotos/portada-mar-960.jpg 960w, fotos/portada-mar-1920.jpg 1920w"
+      sizes="100vw"
+      alt="Rompeolas de piedras frente al mar"
+      width="1920"
+      height="1280"
+      fetchpriority="high"
+    />
+    <div class="portada-texto">
+      <h1>Celebraciones, retrato y cultura</h1>
+      <p class="portada-apoyo">Fotografía de {{ perfil.nombre }} en {{ perfil.ciudad }}. Mira el trabajo reciente o escríbeme para separar tu fecha.</p>
+      <div class="portada-acciones">
+        <a class="boton" href="#trabajo">Ver portafolio</a>
+        <a class="enlace" [href]="whatsapp" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <app-galeria />
+
+  <section id="sobre-mi" class="seccion sobre-mi">
+    <img
+      class="retrato"
+      src="fotos/retrato-mariana-800.jpg"
+      srcset="fotos/retrato-mariana-800.jpg 800w, fotos/retrato-mariana-1600.jpg 830w"
+      sizes="(max-width: 760px) 100vw, 45vw"
+      alt="Mariana sostiene su cámara Nikon entre los árboles"
+      width="830"
+      height="1037"
+      loading="lazy"
+    />
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Me apasiona capturar los momentos especiales y convertirlos en un recuerdo bonito, de esos que se vuelven a mirar con los años. También me encanta viajar y fotografiar la vida en general: la gente, las fiestas, las calles y la naturaleza.</p>
+      <p>En cada sesión soy amigable y paciente. Me tomo el tiempo de que te sientas a gusto frente a la cámara y busco contigo las mejores fotos, sin afán, hasta que queden como las imaginas.</p>
+    </div>
+  </section>
+
+  <section id="servicios" class="seccion servicios">
+    <h2 class="seccion-cabecera">Servicios</h2>
+    <ul class="lista-servicios">
+      @for (servicio of servicios; track servicio.nombre) {
+        <li>
+          <h3>{{ servicio.nombre }}</h3>
+          <p>{{ servicio.detalle }}</p>
+        </li>
+      }
+    </ul>
+    <p class="servicios-nota">¿Buscas algo que no está en la lista? <a href="#contacto">Escríbeme</a> y lo hablamos.</p>
+  </section>
+
+  <app-contacto />
+</main>
+
+<footer class="pie-pagina">
+  <span>© {{ anio }} {{ perfil.nombre }} · Fotografía</span>
+</footer>

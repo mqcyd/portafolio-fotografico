@@ -1,0 +1,104 @@
+<section id="trabajo" class="seccion galeria">
+  <h2 class="seccion-cabecera">Fotografías recientes</h2>
+
+  <div class="filtros" role="group" aria-label="Filtrar por categoría">
+    @for (categoria of categorias; track categoria) {
+      <button
+        type="button"
+        [class.activo]="filtro() === categoria"
+        [attr.aria-pressed]="filtro() === categoria"
+        (click)="filtro.set(categoria)"
+      >
+        {{ categoria }}
+      </button>
+    }
+  </div>
+
+  <ul class="mosaico">
+    @for (album of albumes(); track album.id) {
+      @let portada = album.fotos[0];
+      <li [style.flex-grow]="(portada.ancho / portada.alto) * 100" [style.flex-basis.px]="(portada.ancho / portada.alto) * 240">
+        @if (fallidas().has(portada.archivo)) {
+          <div class="tarjeta tarjeta-error" [style.aspect-ratio]="portada.ancho + ' / ' + portada.alto" role="status">
+            No se pudo cargar «{{ album.titulo }}».
+          </div>
+        } @else {
+          <button
+            type="button"
+            class="tarjeta"
+            (click)="abrir(album)"
+            [attr.aria-label]="'Ver ' + album.titulo + ', ' + album.fotos.length + (album.fotos.length === 1 ? ' foto' : ' fotos')"
+          >
+            <span class="tarjeta-cargando" aria-hidden="true">Cargando…</span>
+            <img
+              [src]="url(portada, 800)"
+              [alt]="album.titulo"
+              [style.aspect-ratio]="portada.ancho + ' / ' + portada.alto"
+              loading="lazy"
+              (error)="marcarFallida(portada.archivo)"
+            />
+            <span class="pie">
+              <span>{{ album.titulo }}</span>
+              <span class="pie-categoria">{{ album.fotos.length }} {{ album.fotos.length === 1 ? 'foto' : 'fotos' }}</span>
+            </span>
+          </button>
+        }
+      </li>
+    }
+    <li class="mosaico-relleno" aria-hidden="true"></li>
+  </ul>
+</section>
+
+@if (albumAbierto(); as album) {
+  @if (fotoAbierta(); as foto) {
+    <div #visor class="visor" role="dialog" aria-modal="true" [attr.aria-label]="album.titulo" (click)="volverAlCarrete()">
+      <button type="button" class="visor-volver" (click)="volverAlCarrete(); $event.stopPropagation()">
+        <span aria-hidden="true">←</span> Todas las fotos
+      </button>
+      <button type="button" class="visor-cerrar" (click)="cerrar(); $event.stopPropagation()" aria-label="Cerrar álbum">
+        <span aria-hidden="true">×</span>
+      </button>
+      @if (album.fotos.length > 1) {
+        <button type="button" class="visor-nav anterior" (click)="mover(-1); $event.stopPropagation()" aria-label="Foto anterior">
+          <span aria-hidden="true">←</span>
+        </button>
+      }
+      <figure (click)="$event.stopPropagation()">
+        <img [src]="url(foto, 1600)" [alt]="album.titulo + ', foto ' + ((indiceAbierto() ?? 0) + 1) + ' de ' + album.fotos.length" />
+        <figcaption>{{ album.titulo }} · {{ (indiceAbierto() ?? 0) + 1 }} de {{ album.fotos.length }}</figcaption>
+      </figure>
+      @if (album.fotos.length > 1) {
+        <button type="button" class="visor-nav siguiente" (click)="mover(1); $event.stopPropagation()" aria-label="Foto siguiente">
+          <span aria-hidden="true">→</span>
+        </button>
+      }
+    </div>
+  } @else {
+    <div #visor class="album" role="dialog" aria-modal="true" aria-labelledby="album-titulo">
+      <div class="album-cabecera">
+        <div>
+          <h3 id="album-titulo">{{ album.titulo }}</h3>
+          <p>{{ album.categoria }} · {{ album.fotos.length }} {{ album.fotos.length === 1 ? 'foto' : 'fotos' }}</p>
+        </div>
+        <button type="button" class="visor-cerrar" (click)="cerrar()" aria-label="Cerrar álbum">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <ul class="mosaico carrete">
+        @for (foto of album.fotos; track foto.archivo; let i = $index) {
+          <li [style.flex-grow]="(foto.ancho / foto.alto) * 100" [style.flex-basis]="'calc(' + foto.ancho / foto.alto + ' * var(--fila-carrete))'">
+            <button type="button" class="tarjeta" (click)="verFoto(i)" [attr.aria-label]="'Ampliar foto ' + (i + 1) + ' de ' + album.fotos.length">
+              <img
+                [src]="url(foto, 800)"
+                alt=""
+                [style.aspect-ratio]="foto.ancho + ' / ' + foto.alto"
+                loading="lazy"
+              />
+            </button>
+          </li>
+        }
+        <li class="mosaico-relleno" aria-hidden="true"></li>
+      </ul>
+    </div>
+  }
+}

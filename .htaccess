@@ -1,0 +1,5 @@
+# Apache (XAMPP) solo publica la versión compilada: src, node_modules y package.json quedan fuera.
+Options -Indexes
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !/dist/portafolio-fotografico/browser/
+RewriteRule ^(.*)$ dist/portafolio-fotografico/browser/$1 [END]
