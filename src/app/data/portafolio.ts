@@ -294,8 +294,10 @@ export const TIPOS_SESION = [
   'Otro',
 ];
 
-export function enlaceWhatsApp(tipo?: string): string {
-  const interes = !tipo || tipo === 'Otro' ? 'una sesión de fotos' : tipo.toLowerCase();
+export function enlaceWhatsApp(tipo?: string, detalle = ''): string {
+  const otro = !tipo || tipo === 'Otro';
+  const cual = detalle.trim();
+  const interes = otro ? 'una sesión de fotos' + (cual ? `: ${cual}` : '') : tipo.toLowerCase();
   const texto = `Hola Mariana, quiero información sobre ${interes}.`;
   return `https://wa.me/${PERFIL.whatsapp}?text=${encodeURIComponent(texto)}`;
 }

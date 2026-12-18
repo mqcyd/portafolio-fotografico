@@ -17,6 +17,18 @@ describe('Contacto', () => {
     select.dispatchEvent(new Event('change'));
     fixture.detectChanges();
     expect(decodeURIComponent(boton())).toContain('quiero información sobre una sesión de fotos.');
+
+    const campo = el.querySelector('input')!;
+    campo.value = 'grado';
+    campo.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(decodeURIComponent(boton())).toContain('quiero información sobre una sesión de fotos: grado.');
+  });
+
+  it('solo muestra el campo de texto con la opción Otro', () => {
+    const fixture = TestBed.createComponent(Contacto);
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('input')).toBeNull();
   });
 
   it('ofrece el correo como alternativa', () => {

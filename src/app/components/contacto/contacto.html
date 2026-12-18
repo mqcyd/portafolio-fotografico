@@ -18,6 +18,18 @@
         }
       </select>
     </label>
+    @if (esOtro()) {
+      <label>
+        ¿Qué tienes en mente?
+        <input
+          type="text"
+          maxlength="80"
+          placeholder="Por ejemplo: grado, sesión de mascotas"
+          [value]="detalle()"
+          (input)="detalle.set($any($event.target).value)"
+        />
+      </label>
+    }
     <a class="boton boton-whatsapp" [href]="whatsapp()" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
     <p class="contacto-alterna">¿Prefieres correo? <a [href]="correo()">Escríbeme a {{ perfil.correo }}</a></p>
   </div>

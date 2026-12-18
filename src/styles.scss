@@ -366,7 +366,7 @@ button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
   gap: 1.3rem;
   justify-items: start;
   label { display: grid; gap: 0.45rem; width: 100%; font-size: 0.9rem; color: var(--texto-suave); }
-  select {
+  select, input {
     width: 100%;
     min-height: var(--tactil);
     padding: 0.75rem 1rem;
@@ -376,6 +376,7 @@ button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
     font: 400 1rem var(--sans);
     &:hover { border-color: var(--texto-suave); }
     &:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 1px var(--acento); }
+    &::placeholder { color: var(--texto-suave); opacity: 1; }
   }
 }
 .contacto-alterna {
